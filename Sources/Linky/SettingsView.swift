@@ -66,6 +66,7 @@ struct SettingsView: View {
                             Toggle("", isOn: $prefs.launchAtLogin)
                                 .labelsHidden()
                                 .toggleStyle(.switch)
+                                .controlSize(.small)
                         }
                         Rectangle()
                             .fill(Color.primary.opacity(0.07))
@@ -444,15 +445,16 @@ private struct ShortcutField: View {
             }
         }
         .padding(.leading, 12)
-        .padding(.trailing, 8)
-        .frame(width: 176, height: 30)
+        .padding(.trailing, 6)
+        // Same height and shape as the pop-up menus and buttons below (regular size: 24 pt).
+        .frame(width: 150, height: 24)
         .background {
-            Capsule(style: .circular)
-                .fill(Color.primary.opacity(0.06))
-                .stroke(recording ? Color.accentColor : Color.primary.opacity(0.1),
+            RoundedRectangle(cornerRadius: 7, style: .continuous)
+                .fill(Color.primary.opacity(0.08))
+                .stroke(recording ? Color.accentColor : Color.primary.opacity(0.06),
                         lineWidth: recording ? 1.5 : 1)
         }
-        .contentShape(Capsule(style: .circular))
+        .contentShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
         .onTapGesture { recording ? stop() : start() }
         .onDisappear { stop() }
     }
